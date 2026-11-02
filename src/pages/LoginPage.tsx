@@ -1,6 +1,11 @@
 import { useState, type SubmitEvent } from "react"
+import { useNavigate } from "react-router"
+import { useAuth } from "../contexts/AuthContext"
 
 function LoginPage() {
+  const navigate = useNavigate()
+  const { login } = useAuth()
+
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
   const [error, setError] = useState("")
@@ -24,7 +29,13 @@ function LoginPage() {
       }
 
       const token = response.headers.get("Authorization")
-      console.log(token)
+
+      if (!token) {
+        throw new Error("Não foi possível entrar. Tente de novo.")
+      }
+
+      login(token)
+      navigate("/")
     } catch (err) {
       setError(err instanceof Error ? err.message : "Erro inesperado")
     } finally {

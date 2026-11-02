@@ -1,11 +1,21 @@
-import './App.css'
-import LoginPage from './LoginPage'
+import { Routes, Route } from 'react-router'
+import { RequireAuth } from './components/RequireAuth'
+import AnimalListPage from './pages/AnimalListPage'
+import LoginPage from './pages/LoginPage'
 
 function App() {
   return (
-    <>
-      <LoginPage />
-    </>
+    <Routes>
+      <Route
+        path="/"
+        element={
+          <RequireAuth>
+            <AnimalListPage />
+          </RequireAuth>
+        }
+      />
+      <Route path="/login" element={<LoginPage />} />
+    </Routes>
   )
 }
 
